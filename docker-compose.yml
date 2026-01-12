@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build: .
+    container_name: telegram-earning-bot
+    ports:
+      - "80:80"
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - ADMIN_IDS=${ADMIN_IDS:-""}
+      - WITHDRAW_MIN=${WITHDRAW_MIN:-100}
+      - EARN_AMOUNT=${EARN_AMOUNT:-10}
+      - EARN_COOLDOWN=${EARN_COOLDOWN:-60}
+      - REFERRAL_BONUS=${REFERRAL_BONUS:-50}
+    volumes:
+      - ./data/users.json:/var/www/html/users.json
+      - ./data/error.log:/var/www/html/error.log
+      - ./data/vip_data.json:/var/www/html/vip_data.json
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

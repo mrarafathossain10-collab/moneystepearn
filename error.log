@@ -1,0 +1,2 @@
+chmod 666 users.json error.log vip_data.json
+chmod 755 .
